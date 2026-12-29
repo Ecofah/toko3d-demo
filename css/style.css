@@ -1,0 +1,13 @@
+body{font-family:'Roboto',sans-serif;background:#f4f4f4;overflow-x:hidden}
+h1,h2,h3,.nav-link,.btn{font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.sidebar{position:fixed;top:0;left:0;width:240px;height:100vh;background:#fff;border-right:1px solid #e0e0e0;padding-top:2rem;z-index:100}
+.sidebar .nav-link{color:#000;font-weight:700;padding:16px 28px}
+.sidebar .nav-link:hover{background:#FFD700}
+.sidebar .nav-link.active{background:#f8f8f8;border-right:5px solid #FFD700}
+.main-content{margin-left:240px}
+.demo-note{background:#FFD700;color:#000;text-align:center;font-size:.85rem;padding:6px 12px}
+.demo-note a{color:#000;font-weight:700}
+.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:#212529}
+.hero-img{max-height:70vh}
+@media(max-width:768px){.sidebar{position:static;width:100%;height:auto;padding:12px 0}.sidebar .nav{flex-direction:row!important;flex-wrap:wrap}.sidebar .nav-link{padding:8px 14px}.main-content{margin-left:0}}
+.display-2{font-size:clamp(2.6rem,11vw,4.5rem)}
