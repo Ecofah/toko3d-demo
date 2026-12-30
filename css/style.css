@@ -94,3 +94,152 @@ h3,
 .display-2 {
     font-size: clamp(2.6rem, 11vw, 4.5rem)
 }
+
+/* ===== Animasi (mengikuti gaya Toko-3D versi Laravel) ===== */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+/* Menu: meluncur masuk bergantian */
+.sidebar .nav-link {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: padding .3s;
+    animation: slideInLeft .5s ease both;
+}
+
+.sidebar .nav-link:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.sidebar .nav-link:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.sidebar .nav-link:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.sidebar .nav-link:nth-child(5) {
+    animation-delay: .4s;
+}
+
+/* Menu: sapuan kuning saat hover */
+.sidebar .nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #FFD700;
+    transform: translateX(-101%);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+    z-index: -1;
+}
+
+.sidebar .nav-link:hover {
+    background: transparent;
+    padding-left: 40px;
+}
+
+.sidebar .nav-link:hover::before {
+    transform: none;
+}
+
+/* Isi halaman dan kartu muncul dari bawah */
+#app header .col-lg-6:first-child,
+#app>.bg-dark .container {
+    animation: fadeUp .7s ease both;
+}
+
+#app .row>[class*="col-"]:not(header [class*="col-"]) {
+    animation: fadeUp .6s ease both;
+}
+
+#app .row>[class*="col-"]:nth-child(2) {
+    animation-delay: .1s;
+}
+
+#app .row>[class*="col-"]:nth-child(3) {
+    animation-delay: .2s;
+}
+
+#app .row>[class*="col-"]:nth-child(4) {
+    animation-delay: .3s;
+}
+
+/* Gambar utama melayang */
+.hero-img {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Kartu dan gambar produk saat hover */
+.card {
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+#app .col-lg-3 .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18) !important;
+}
+
+.card .card-body {
+    position: relative;
+    z-index: 1;
+    background-color: inherit;
+}
+
+.card .thumb {
+    filter: grayscale(20%);
+    transition: transform .3s, filter .3s;
+}
+
+.card:hover .thumb {
+    filter: none;
+    transform: scale(1.05);
+}
+
+.btn {
+    transition: transform .2s, background-color .2s, color .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Matikan animasi untuk pengguna yang memintanya di sistem */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
